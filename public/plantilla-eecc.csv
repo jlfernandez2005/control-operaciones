@@ -1,0 +1,12 @@
+SISFIA EECC v1
+Banco,Banco Ejemplo
+Cuenta,00000000
+Periodo,2026-07
+Moneda,PEN
+Saldo inicial,100.00
+Total abonos,50.00
+Total cargos,20.00
+Saldo final,130.00
+Fecha,Concepto,Referencia,Abono,Cargo,Saldo
+2026-07-01,Abono de ejemplo,001,50.00,0.00,150.00
+2026-07-02,Cargo de ejemplo,002,0.00,20.00,130.00

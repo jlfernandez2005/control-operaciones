@@ -1,3 +1,7 @@
+# SISFIA 5.3.0 · Inteligencia financiera y presupuestaria
+
+Nueva versión sobre 5.2.2. Ver [guía 5.3.0](docs/SISFIA-5.3.0.md) para instalación, informes cruzados y estados bancarios.
+
 # SISFIA 5.2.2 — Operaciones diarias y reportes institucionales
 
 Corrección de arranque en Turso: se ignoran los comentarios SQL antes de separar instrucciones.

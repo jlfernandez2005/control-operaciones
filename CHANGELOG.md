@@ -1,3 +1,12 @@
+## 5.3.0 — Inteligencia financiera y presupuestaria
+
+- Matriz de cruces por periodo, rubro, subrubro, proveedor y otras dimensiones.
+- Consolidación de fondos vinculados sin duplicidad; cobertura, comparativos, flujo y presupuesto.
+- Clasificación analítica no destructiva, reclasificación explícita y reversión auditada.
+- Exportación PDF/Excel mensual, detalle, proyección e historial.
+- Importación PDF existente y nuevo formato tabular de EECC en soles con control de saldos.
+- Sin migración de esquema ni modificaciones automáticas de registros históricos.
+
 # 5.2.2 — Candidato de seguridad
 
 - Zod 4.6.7 exacto y adaptación de los dos esquemas de diccionario de flujo.
