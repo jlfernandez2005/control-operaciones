@@ -36,7 +36,7 @@ export async function seed(){
   const existing=(await db.execute({sql:'SELECT id FROM companies WHERE code=?',args:[companyCode]})).rows[0];
   if(existing && (await db.execute({sql:'SELECT id FROM users WHERE company_id=? AND username=?',args:[existing.id,username]})).rows.length) return;
   if(!password || password.length<12 || Buffer.byteLength(password)>72) throw new Error('Configura ADMIN_PASS (12 caracteres mínimo, máximo 72 bytes) para inicializar.');
-  await db.execute({sql:'INSERT OR IGNORE INTO companies (name,code) VALUES (?,?)',args:[process.env.COMPANY_NAME||'La Salle Lima',companyCode]});
+  await db.execute({sql:'INSERT OR IGNORE INTO companies (name,code) VALUES (?,?)',args:[process.env.COMPANY_NAME||'Colegio Noé Zevallos - La Salle',companyCode]});
   const company=(await db.execute({sql:'SELECT id FROM companies WHERE code=?',args:[companyCode]})).rows[0];
   await db.execute({sql:'INSERT OR IGNORE INTO users (company_id,username,name,role,pass_hash,must_change) VALUES (?,?,?,?,?,1)',args:[company.id,username,'Administrador','admin',await bcrypt.hash(password,12)]});
 }
