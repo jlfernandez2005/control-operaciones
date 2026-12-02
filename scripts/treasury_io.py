@@ -105,7 +105,12 @@ def parse(path):
     raise ValueError('Formato no reconocido. Se admiten estados Interbank, Scotiabank y reportes Sallenet con texto.')
 def preview(p):
     data=base64.b64decode(p['data'],validate=True)
-    if len(data)>25*1024*1024 or not data.startswith(b'%PDF-'):raise ValueError('PDF inválido o mayor de 25 MB.')
+    if len(data)>25*1024*1024:raise ValueError('Archivo mayor de 25 MB.')
+    name=str(p.get('name',''))
+    if name.lower().endswith(('.csv','.xlsx')):
+        from bank_tabular import parse_tabular
+        print(json.dumps(parse_tabular(data,name,bank_category),ensure_ascii=False));return
+    if not data.startswith(b'%PDF-'):raise ValueError('PDF inválido.')
     with tempfile.TemporaryDirectory() as td:
         f=Path(td)/'source.pdf';f.write_bytes(data)
         info=subprocess.run(['pdfinfo',str(f)],capture_output=True,check=True,timeout=10).stdout.decode(); n=int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1]);

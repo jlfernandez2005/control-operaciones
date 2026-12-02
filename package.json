@@ -1,6 +1,6 @@
 {
   "name": "sisfia",
-  "version": "5.2.2",
+  "version": "5.3.0",
   "description": "SISFIA · Sistema Financiero Administrativo",
   "type": "module",
   "main": "server/index.js",
@@ -28,7 +28,8 @@
     "test:storage": "node --test tests/storage-security.test.cjs",
     "test:erp": "node --test tests/erp.test.cjs",
     "test:daily": "node --test tests/daily.test.cjs && python3 tests/daily_documents_test.py",
-    "test:validation": "node --test tests/request-shape.test.cjs tests/zod-compat.test.cjs"
+    "test:validation": "node --test tests/request-shape.test.cjs tests/zod-compat.test.cjs",
+    "test:intelligence": "node --test tests/intelligence.test.cjs && node scripts/run-bank-tests.cjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",
@@ -46,8 +47,8 @@
   "devDependencies": {
     "@playwright/test": "^1.47.0",
     "supertest": "^7.0.0",
-    "vite": "8.4.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "vite": "8.4.0"
   },
   "engines": {
     "node": ">=22 <23"

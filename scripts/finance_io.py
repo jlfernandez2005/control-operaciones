@@ -165,7 +165,8 @@ if __name__=='__main__':
         from mfa_qr import mfa_qr
         from daily_export import pdf as daily_pdf,xlsx as daily_xlsx
         from treasury_io import preview as treasury_preview
+        from intelligence_export import xlsx as intelligence_xlsx,pdf as intelligence_pdf
         from treasury_export import treasury_pdf,treasury_xlsx
-        {'daily-pdf':daily_pdf,'daily-xlsx':daily_xlsx,'mfa-qr':mfa_qr,'erp-pdf':erp_pdf,'erp-xlsx':erp_xlsx,'treasury-preview':treasury_preview,'treasury-pdf':treasury_pdf,'treasury-xlsx':treasury_xlsx,'flow-pdf':flow_pdf,'flow-xlsx':flow_xlsx,'preview':preview,'xlsx':xlsx,'pdf':pdf,'budget-xlsx':budget_xlsx,'budget-pdf':budget_pdf,'reference-pdf':reference_pdf,'reference-xlsx':reference_xlsx}[mode](p)
+        {'intelligence-xlsx':intelligence_xlsx,'intelligence-pdf':intelligence_pdf,'daily-pdf':daily_pdf,'daily-xlsx':daily_xlsx,'mfa-qr':mfa_qr,'erp-pdf':erp_pdf,'erp-xlsx':erp_xlsx,'treasury-preview':treasury_preview,'treasury-pdf':treasury_pdf,'treasury-xlsx':treasury_xlsx,'flow-pdf':flow_pdf,'flow-xlsx':flow_xlsx,'preview':preview,'xlsx':xlsx,'pdf':pdf,'budget-xlsx':budget_xlsx,'budget-pdf':budget_pdf,'reference-pdf':reference_pdf,'reference-xlsx':reference_xlsx}[mode](p)
     except (ValueError,KeyError) as e: print(str(e),file=sys.stderr);sys.exit(2)
     except Exception as e: print('No se pudo leer o generar el documento ('+type(e).__name__+'). Verifica el formato y sus límites.',file=sys.stderr);sys.exit(2)

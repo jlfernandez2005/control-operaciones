@@ -16,6 +16,7 @@ export const categoryFamilies={
   "Tecnología y comunicaciones": [
     "Computadoras",
     "Telefonía e Internet",
+    "Internet institucional", "Telefonía fija", "Telefonía móvil", "Planes de datos", "Paquetes de telecomunicaciones", "Telecomunicaciones sin desglose", "Telecomunicaciones",
     "Mantenimiento Tecnológico",
     "Tecnología y comunicaciones",
     "Licencias y software",
@@ -29,6 +30,7 @@ export const categoryFamilies={
   ],
   "Servicios generales": [
     "Servicios básicos",
+    "Energía eléctrica", "Agua y alcantarillado", "Gas", "Servicios básicos sin desglose",
     "Limpieza e higiene",
     "Seguridad",
     "SST"

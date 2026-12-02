@@ -13,7 +13,7 @@ services:
       ADMIN_USER: ${ADMIN_USER:-admin}
       ADMIN_PASS: ${ADMIN_PASS:-}
       COMPANY_CODE: ${COMPANY_CODE:-LSALLE}
-      COMPANY_NAME: ${COMPANY_NAME:-La Salle Lima}
+      COMPANY_NAME: ${COMPANY_NAME:-Colegio Noé Zevallos - La Salle}
       APP_ORIGIN: ${APP_ORIGIN:-}
       TRUST_PROXY: ${TRUST_PROXY:-0}
       TURSO_DATABASE_URL: ${TURSO_DATABASE_URL:-}
