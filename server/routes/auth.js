@@ -9,7 +9,7 @@ import { validate, text, password } from '../validation.js';
 import {getMfa,consumeMfa} from '../mfa.js';
 import {digest} from '../security-core.js';
 const r=express.Router();
-const setCookie=async(res,u,mfa=false)=>res.cookie('token',await newSession(u,mfa),{...cookieOptions,maxAge:8*60*60*1000});
+const setCookie=async(res,u,mfa=false)=>res.cookie('token',await newSession(u,mfa),{...cookieOptions,maxAge:8*60*60*1000}).set('X-SISFIA-Session-Remaining',String(30*60_000));
 r.post('/login',rateLimit({windowMs:15*60_000,max:15,standardHeaders:true,legacyHeaders:false,message:{error:'Demasiados intentos. Intenta más tarde.'}}),async(req,res)=>{
  const b=validate(z.object({companyCode:text(50),username:text(100),password:z.string().min(1).max(200).refine(p=>Buffer.byteLength(p)<=72),otp:z.string().regex(/^\d{6}$/).optional()}),req,res);if(!b)return;
  const company=(await db.execute({sql:'SELECT id,name,code FROM companies WHERE code=?',args:[b.companyCode.toUpperCase()]})).rows[0];

@@ -17,6 +17,8 @@ function setMsg(sel,txt,cls){const e=$(sel);e.textContent=txt;e.className='msg '
 
 (async function boot(){
   try{
+    const signedOut=SessionUI.marker();
+    if(signedOut){show('#login-view',true);show('#app-view',false);setMsg('#l-msg',signedOut==='expired'?'Sesión vencida por seguridad. Inicia sesión nuevamente.':signedOut==='logout-unconfirmed'?'Sesión cerrada en esta pestaña. No se pudo confirmar el cierre en el servidor.':'Sesión cerrada correctamente.',signedOut==='logout'?'':'bad');return;}
     const r=await api('/auth/me');
     state.user=r.user;state.company=r.company;
     if(r.user.mustChange){show('#login-form',false);show('#firstpass-form',true);return}
@@ -306,7 +308,7 @@ $('#a-export')?.addEventListener('click',()=>window.open('/api/audit/export.csv'
 $('#a-prev')?.addEventListener('click',()=>{aOffset=Math.max(0,aOffset-aLimit);loadAudit(false)});
 $('#a-next')?.addEventListener('click',()=>{aOffset+=aLimit;loadAudit(false)});
 
-$('#btn-logout').onclick=run(async()=>{if(!confirm('¿Cerrar sesión?'))return;PayrollUI.clear(false);IntelligenceUI.clear();await api('/auth/logout',{method:'POST',body:{}});location.reload()});
+$('#btn-logout').onclick=run(async()=>{if(!confirm('¿Cerrar sesión? Se descartarán los cambios no guardados.'))return;await SessionUI.logout()});
 $('#btn-password').onclick=()=>show('#password-form',true);$('#pw-cancel').onclick=()=>{ $('#password-form').reset();show('#password-form',false);};$('#password-form').onsubmit=run(async e=>{e.preventDefault();await api('/auth/change-password',{method:'POST',body:{currentPassword:$('#pw-current').value,newPassword:$('#pw-new').value}});e.target.reset();show('#password-form',false);toast('Contraseña actualizada');});
 $('#btn-theme').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch{}};
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-theme',th);}catch{}

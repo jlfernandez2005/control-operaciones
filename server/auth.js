@@ -16,17 +16,24 @@ export async function checkPassword(username, password, cid) {
   return u && await bcrypt.compare(password,u.pass_hash) ? u : null;
 }
 export async function authRequired(req,res,next) {
+  const deny=message=>{
+    // An invalid/expired session cannot be revoked again; clear only the logout cookie.
+    if(req.baseUrl==='/api/auth'&&req.path==='/logout'&&req.method==='POST')return res.clearCookie('token',cookieOptions).json({ok:true});
+    return res.status(401).json({error:message});
+  };
   let token;
-  try { token = jwt.verify(req.cookies.token,secret,{algorithms:['HS256'],issuer:'control-ops',audience:'control-ops'}); } catch { return res.status(401).json({error:'Inicia sesión nuevamente'}); }
+  try { token = jwt.verify(req.cookies.token,secret,{algorithms:['HS256'],issuer:'control-ops',audience:'control-ops'}); } catch { return deny('Inicia sesión nuevamente'); }
   try {
     const u = (await db.execute({sql:'SELECT * FROM users WHERE id=? AND company_id=? AND active=1',args:[token.uid,token.cid]})).rows[0];
-    if (!u || token.v !== stamp(u)) return res.status(401).json({error:'Sesión inválida'});
-    if(typeof token.sid!=='string'||!/^[a-f0-9]{64}$/.test(token.sid))return res.status(401).json({error:'Inicia sesión nuevamente'});
+    if (!u || token.v !== stamp(u)) return deny('Sesión inválida');
+    if(typeof token.sid!=='string'||!/^[a-f0-9]{64}$/.test(token.sid))return deny('Inicia sesión nuevamente');
     const sh=digest(token.sid),now=Date.now();const session=(await db.execute({sql:'SELECT * FROM auth_sessions WHERE sid_hash=? AND company_id=? AND user_id=?',args:[sh,u.company_id,u.id]})).rows[0];
-    if(!session||Number(session.expires)<=now||Number(session.seen)<=now-30*60_000)return res.status(401).json({error:'Sesión vencida. Inicia sesión nuevamente'});
+    if(!session||Number(session.expires)<=now||Number(session.seen)<=now-30*60_000)return deny('Sesión vencida. Inicia sesión nuevamente');
     const mfa=(await db.execute({sql:'SELECT enabled FROM auth_mfa WHERE company_id=? AND user_id=?',args:[u.company_id,u.id]})).rows[0];
-    if(mfa?.enabled&&!session.mfa)return res.status(401).json({error:'Inicia sesión con tu segundo factor'});
-    if(now-Number(session.seen)>60_000)await db.execute({sql:'UPDATE auth_sessions SET seen=? WHERE sid_hash=? AND company_id=? AND user_id=?',args:[now,sh,u.company_id,u.id]});
+    if(mfa?.enabled&&!session.mfa)return deny('Inicia sesión con tu segundo factor');
+    let seen=Number(session.seen);
+    if(now-seen>60_000){await db.execute({sql:'UPDATE auth_sessions SET seen=MAX(seen,?) WHERE sid_hash=? AND company_id=? AND user_id=?',args:[now,sh,u.company_id,u.id]});seen=now;}
+    res.set('X-SISFIA-Session-Remaining',String(Math.max(0,Math.min(seen+30*60_000,Number(session.expires),Number(token.exp)*1000)-Date.now())));
     req.user={uid:u.id,cid:u.company_id,role:u.role,mustChange:!!u.must_change,sidHash:sh,mfa:!!session.mfa,payrollUntil:Number(session.payroll_until)};
     const policy=(await db.execute({sql:'SELECT require_mfa FROM erp_policy WHERE company_id=?',args:[u.company_id]})).rows[0];
     if(policy?.require_mfa&&!session.mfa&&!['/api/auth','/api/security'].includes(req.baseUrl))return res.status(403).json({error:'Configura el segundo factor en Seguridad.',enrollRequired:true});
