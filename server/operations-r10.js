@@ -17,6 +17,7 @@ export async function cancelDocument(tx,u,b,today){
  if(b.date!==today||b.date!==d.date)throw fail('Esta edición solo admite anulaciones en la fecha original (hoy).',400);
  await openPeriod(tx,u.cid,b.date);
  if(Number(d.paid)!==0||await one(tx,q('SELECT id FROM biz_payments WHERE company_id=? AND doc_id=? LIMIT 1',u.cid,d.id)))throw fail('El documento tiene cobros o pagos. Requiere flujo de devolución de dinero.');
+ if(await one(tx,q('SELECT id FROM biz_credit_notes WHERE company_id=? AND doc_id=? LIMIT 1',u.cid,d.id)))throw fail('Documento con notas de crédito; no se admite anulación total.');
  const original=await one(tx,q('SELECT source,date FROM biz_journals WHERE company_id=? AND id=?',u.cid,d.journal_id));if(original?.source!==d.kind||original.date!==d.date)throw fail('Asiento original no reconocido.');
  const lines=(await rows(tx,q('SELECT account,debit,credit FROM biz_lines WHERE company_id=? AND journal_id=? ORDER BY n',u.cid,d.journal_id))).map(l=>line(l.account,num(l.credit),num(l.debit)));balanced(lines);
  const moves=await rows(tx,q('SELECT item_id,SUM(qty) qty,SUM(value) value FROM biz_stock_moves WHERE company_id=? AND journal_id=? GROUP BY item_id',u.cid,d.journal_id));
@@ -52,7 +53,7 @@ export async function addActivity(tx,u,b){
 }
 export async function recentDocuments(db,cid,month){
  if(!/^20\d\d-(0[1-9]|1[0-2])$/.test(month))throw fail('Periodo inválido.',400);
- const data=await rows(db,q(`SELECT d.id,d.kind,d.ref,d.date,d.total,d.paid,p.name partner,c.date cancelled_at FROM biz_docs d JOIN biz_partners p ON p.company_id=d.company_id AND p.id=d.partner_id LEFT JOIN biz_cancellations c ON c.company_id=d.company_id AND c.doc_id=d.id WHERE d.company_id=? AND substr(d.date,1,7)=? ORDER BY d.date DESC,d.id LIMIT 8`,cid,month));
+ const data=await rows(db,q(`SELECT d.id,d.kind,d.ref,d.date,d.total-coalesce((SELECT sum(n.net+n.tax) FROM biz_credit_notes n WHERE n.company_id=d.company_id AND n.doc_id=d.id),0) total,d.paid,p.name partner,c.date cancelled_at FROM biz_docs d JOIN biz_partners p ON p.company_id=d.company_id AND p.id=d.partner_id LEFT JOIN biz_cancellations c ON c.company_id=d.company_id AND c.doc_id=d.id WHERE d.company_id=? AND substr(d.date,1,7)=? ORDER BY d.date DESC,d.id LIMIT 8`,cid,month));
  return {month,rows:data};
 }
 export async function createWarehouse(tx,u,b){const name=reasonText(b.name,100);if(name.toLowerCase()==='principal')throw fail('Nombre reservado.',400);const old=await one(tx,q('SELECT name FROM biz_warehouses WHERE company_id=? AND id=?',u.cid,b.requestId));if(old){if(old.name!==name)throw fail('Identificador reutilizado.');return {id:b.requestId,duplicate:true};}await tx.execute(q('INSERT INTO biz_warehouses(company_id,id,name) VALUES(?,?,?)',u.cid,b.requestId,name));await audit(tx,u,'create','biz_warehouse',b.requestId);return {id:b.requestId};}
