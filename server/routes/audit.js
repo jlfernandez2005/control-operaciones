@@ -3,6 +3,7 @@ import { db } from '../db.js';
 import { authRequired, roleRequired, cookieOptions } from '../auth.js';
 import {foundationAudit,validYear} from '../audit-r106.js';
 import {keyAvailable} from '../security-core.js';
+import {diagnostics,auditKey,checkpoint,verifyCheckpoint} from '../recovery-r108.js';
 
 const r = express.Router();
 r.use(authRequired, roleRequired('admin'));
@@ -55,5 +56,13 @@ r.get('/foundation',async(req,res)=>{
  catch(e){console.error('[foundation audit]',e.name||'Error');res.status(503).json({error:'No se pudo completar la auditoría. No se emite un resultado parcial como aprobado.'});}
  finally{foundationBusy=false;}
 });
+
+// R10.8: diagnostics scoped to the authenticated tenant; seals require sensitive access.
+let recoveryBusy=false;
+const recoveryGuard=(req,res,next)=>req.user.mfa&&req.user.payrollUntil>Date.now()?next():res.status(403).json({error:'Desbloquea Seguridad con contraseña y un código nuevo.'});
+r.get('/recovery/status',async(req,res)=>{try{res.json(await diagnostics(db,Number(req.user.cid)));}catch{res.status(503).json({error:'No se pudo verificar la conexión a la base de datos.'});}});
+async function recoverySeal(req,res,verify=false){const key=auditKey();if(!key)return res.status(503).json({error:'Configura SISFIA_AUDIT_KEY independiente en el servidor.'});if(recoveryBusy)return res.status(429).json({error:'Ya hay una verificación en curso.'});recoveryBusy=true;try{res.json(verify?await verifyCheckpoint(db,Number(req.user.cid),req.body,key):await checkpoint(db,Number(req.user.cid),key));}catch{res.status(422).json({error:'No se pudo verificar la evidencia: revisa formato, clave, empresa o límite de 50 000 eventos.'});}finally{recoveryBusy=false;}}
+r.get('/recovery/checkpoint',recoveryGuard,async(req,res)=>recoverySeal(req,res));
+r.post('/recovery/verify',recoveryGuard,async(req,res)=>recoverySeal(req,res,true));
 
 export default r;

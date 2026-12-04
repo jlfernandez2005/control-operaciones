@@ -29,6 +29,7 @@ export async function initSchema(){
     for(const [name,definition] of Object.entries(fields))if(!existing.some(c=>c.name===name))await db.execute(`ALTER TABLE ${table} ADD COLUMN ${name} ${definition}`);
   }
   await db.execute('CREATE INDEX IF NOT EXISTS idx_ops_import_batch ON ops(company_id,import_batch)');
+  await db.execute('CREATE INDEX IF NOT EXISTS idx_audit_company_id ON audit(company_id,id)');
   await db.execute('CREATE INDEX IF NOT EXISTS idx_ops_match ON ops(company_id,date,amount,ruc,receipt)');
   for(const trigger of periodTriggers()) await db.execute(trigger);
 }
