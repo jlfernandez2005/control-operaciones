@@ -1,9 +1,12 @@
 import express from 'express';
 import { db } from '../db.js';
-import { authRequired, roleRequired } from '../auth.js';
+import { authRequired, roleRequired, cookieOptions } from '../auth.js';
+import {foundationAudit,validYear} from '../audit-r106.js';
+import {keyAvailable} from '../security-core.js';
 
 const r = express.Router();
 r.use(authRequired, roleRequired('admin'));
+r.use((_req,res,next)=>{res.set('Cache-Control','no-store');next();});
 
 r.get('/', async (req, res) => {
   const { user, action, entity, from, to, limit = 200, offset = 0 } = req.query;
@@ -39,6 +42,18 @@ r.get('/export.csv', async (req, res) => {
   res.setHeader('Content-Disposition', 'attachment; filename="auditoria.csv"');
   await db.execute({sql:"INSERT INTO audit(company_id,user_id,action,entity,payload) VALUES(?,?,'export','audit',?)",args:[req.user.cid,req.user.uid,JSON.stringify({count:rows.length})]});
   res.send(header + body);
+});
+
+// R10.6: aggregate audit, only for the authenticated company and administrator.
+let foundationBusy=false;
+r.get('/foundation',async(req,res)=>{
+ res.set('Cache-Control','no-store');
+ if(!validYear(req.query.year))return res.status(400).json({error:'Selecciona un año válido.'});
+ if(foundationBusy)return res.status(429).json({error:'Hay una auditoría en curso. Intenta nuevamente.'});
+ foundationBusy=true;
+ try{const report=await foundationAudit(db,req.user.cid,req.query.year,{encryption:keyAvailable(),secureCookie:cookieOptions.secure,remoteStorage:!!(process.env.TURSO_DATABASE_URL&&process.env.TURSO_AUTH_TOKEN)});res.json(report);}
+ catch(e){console.error('[foundation audit]',e.name||'Error');res.status(503).json({error:'No se pudo completar la auditoría. No se emite un resultado parcial como aprobado.'});}
+ finally{foundationBusy=false;}
 });
 
 export default r;
