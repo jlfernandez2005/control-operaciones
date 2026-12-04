@@ -1,0 +1,11 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SISFIAFinancialCore=api;})(typeof globalThis==='object'?globalThis:this,function(){'use strict';
+const integer=n=>typeof n==='number'&&Number.isSafeInteger(n)?n:null;
+const toCents=n=>typeof n==='number'&&Number.isFinite(n)?integer(Math.round(n*100)):null;
+const difference=(a,b)=>integer(a)===null||integer(b)===null?null:integer(a-b);
+function compare(label,first,second,scope){const delta=difference(first,second);return {label,first,second,delta,scope,status:delta===null?'Sin comparación':delta===0?'Importes iguales':'Revisar diferencia'};}
+function monthly(history,treasury,month,complete){const m=history?.month;const docs=Array.isArray(treasury?.documents)?treasury.documents:[];const same=docs.filter(d=>d.month===month);const count=k=>same.filter(d=>d.kind===k).length;const row=(treasury?.reconciliation||[]).find(d=>d.month===month);const single=k=>count(k)===1;const coll=single('collection')?integer(row?.collection):null;const ref=single('income_summary')?integer(row?.reference):null;const bank=single('collection')&&same.some(d=>d.kind==='bank'&&d.bank==='Scotiabank')?integer(row?.bank):null;
+return [compare('Operaciones registradas − resumen mensual',toCents(m?.registered),complete?toCents(m?.reference):null,'Histórico institucional; el resumen es una referencia.'),compare('Resumen de ingresos − cobranza Sallenet',ref,coll,'Solo un documento de cada tipo en el mes.'),compare('Recaudación Scotiabank − cobranza Sallenet',bank,coll,'Solo recaudación física/virtual identificada por Tesorería; no todos los abonos.')];}
+function daily(treasury,month){const docs=(treasury?.documents||[]).filter(x=>x.month===month);if(docs.filter(x=>x.kind==='collection').length!==1||!docs.some(x=>x.kind==='bank'&&x.bank==='Scotiabank'))return [];return (treasury?.reconciliation||[]).find(x=>x.month===month)?.daily?.map(x=>({date:x.date,collection:integer(x.collection),bank:integer(x.bank),delta:difference(x.bank,x.collection)}))||[];}
+function csvCell(v){let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@\t\r\n]/.test(s)&&typeof v!=='number')s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');}
+return {monthly,daily,toCents,difference,csv};});
