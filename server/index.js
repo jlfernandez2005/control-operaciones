@@ -27,6 +27,7 @@ import erpRouter from './routes/erp.js';
 import dailyRouter from './routes/daily.js';
 import enterpriseRouter from './routes/enterprise.js';
 import businessRouter from './routes/business.js';
+import taxRouter from './routes/tax.js';
 const app=express(), PORT=process.env.PORT||3000, pub=fileURLToPath(new URL('../public/',import.meta.url));
 app.disable('x-powered-by');
 app.use('/api',trackRequest);
@@ -46,7 +47,7 @@ const standardJson=express.json({limit:'128kb'}), importJson=express.json({limit
 app.use((req,res,next)=>['/api/finance/preview','/api/treasury/preview','/api/treasury/save','/api/enterprise/receivables/preview','/api/enterprise/receivables/save','/api/payroll/inspect','/api/payroll/preview','/api/payroll/import','/api/payroll/restore-backup'].includes(req.path)||/^\/api\/erp\/attachment\/\d+$/.test(req.path)?next():['/api/finance/import','/api/finance/import-cash','/api/budget/reference','/api/flow/entries','/api/daily/batch'].includes(req.path)?importJson(req,res,next):standardJson(req,res,next));
 // Express 4 no propaga automáticamente rechazos de handlers async.
 function wrap(router){for(const l of router.stack){if(l.route){for(const h of l.route.stack){const fn=h.handle;if(fn.constructor.name==='AsyncFunction')h.handle=(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);}}}return router;}
-for(const [name,router] of Object.entries({auth:authRouter,ops:opsRouter,prov:provRouter,cc:ccRouter,users:usersRouter,companies:compRouter,export:exportRouter,audit:auditRouter,finance:financeRouter,intelligence:intelligenceRouter,budget:budgetRouter,flow:flowRouter,treasury:treasuryRouter,payroll:payrollRouter,security:securityRouter,erp:erpRouter,daily:dailyRouter,enterprise:enterpriseRouter,business:businessRouter}))app.use('/api/'+name,wrap(router));
+for(const [name,router] of Object.entries({auth:authRouter,ops:opsRouter,prov:provRouter,cc:ccRouter,users:usersRouter,companies:compRouter,export:exportRouter,audit:auditRouter,finance:financeRouter,intelligence:intelligenceRouter,budget:budgetRouter,flow:flowRouter,treasury:treasuryRouter,payroll:payrollRouter,security:securityRouter,erp:erpRouter,daily:dailyRouter,enterprise:enterpriseRouter,business:businessRouter,tax:taxRouter}))app.use('/api/'+name,wrap(router));
 app.use('/api',(_req,res)=>res.status(404).json({error:'No encontrado'}));
 app.use(express.static(pub,{setHeaders:(res)=>res.set('Cache-Control','no-cache')}));
 app.get('/',(_req,res)=>res.sendFile(path.join(pub,'index.html')));

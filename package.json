@@ -1,6 +1,6 @@
 {
   "name": "sisfia",
-  "version": "6.2.0-pilot.10",
+  "version": "6.3.0-pilot.1",
   "description": "SISFIA · Sistema Financiero Administrativo",
   "type": "module",
   "main": "server/index.js",
@@ -40,7 +40,8 @@
     "test:r106": "node --experimental-sqlite --test tests/audit-r106.test.mjs",
     "test:r107": "node --test tests/security-r107.test.mjs",
     "test:r108": "node --experimental-sqlite --test tests/recovery-r108.test.mjs",
-    "test:r109": "node --experimental-sqlite --test tests/quality-r109.test.mjs"
+    "test:r109": "node --experimental-sqlite --test tests/quality-r109.test.mjs",
+    "test:r11": "node --experimental-sqlite --test tests/tax-r11.test.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

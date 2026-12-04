@@ -74,7 +74,7 @@ function enterApp(){
   $('#company-name').textContent=state.company.name;$('#today-label').textContent=new Intl.DateTimeFormat('es-PE',{dateStyle:'long',timeZone:'America/Lima'}).format(new Date());$('#r-f').value=today();$('#ci-date').value=today();$('#m-m').value=today().slice(0,7);
   ['#op-form','#prov-form','#d-new','#c-new','#d-sunat','#m-sunat','#bud-sunat'].forEach(id=>show(id,canEdit()));show('#d-export-all',isAdmin());show('#r-archive',isAdmin());
   drawDash();drawReg();drawRes();drawPrv();drawCC();
-  FinanceUI.init({role:state.user.role,refresh,openRecord});BudgetUI.init(state.user.role,refresh);ReferenceUI.init(state.user.role,refresh);FlowUI.init(state.user.role,refresh,openRecord);TreasuryUI.init(state.user.role);PayrollUI.init();ERPUI.init(state.user.role);DailyUI.init(state.user.role,refresh,()=>state.prov);EnterpriseUI.init(state.user.role);BusinessUI.init(state.user.role);
+  FinanceUI.init({role:state.user.role,refresh,openRecord});BudgetUI.init(state.user.role,refresh);ReferenceUI.init(state.user.role,refresh);FlowUI.init(state.user.role,refresh,openRecord);TreasuryUI.init(state.user.role);PayrollUI.init();ERPUI.init(state.user.role);DailyUI.init(state.user.role,refresh,()=>state.prov);EnterpriseUI.init(state.user.role);BusinessUI.init(state.user.role);window.TaxUI?.init(state.user.role);
 }
 
 document.querySelectorAll('#nav button[data-t]').forEach(b=>{
@@ -107,6 +107,7 @@ function navigate(b,shortcut=null){
     if(b.dataset.t==='erp')ERPUI.open();
     if(b.dataset.t==='enterprise')EnterpriseUI.open();
     if(b.dataset.t==='business')BusinessUI.open();
+    if(b.dataset.t==='tax')window.TaxUI?.open();else window.TaxUI?.clear();
     if(b.dataset.t==='daily')DailyUI.open(shortcut?.dataset.view||'all');
     if(b.dataset.t!=='daily')DailyUI.clearPreview();
     if(b.dataset.t!=='erp')ERPUI.clear();
