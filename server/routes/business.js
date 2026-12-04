@@ -1,4 +1,6 @@
 import express from 'express';
+import {profitability,businessHealth} from '../operations-r105.js';
+import {financeWorker} from '../finance-worker.js';
 import {warehouseSale,inventoryInsight} from '../operations-r104.js';
 import {creditDetail,creditNote} from '../operations-r103.js';
 import {cancelDocument,activities,addActivity,recentDocuments,createWarehouse,transferStock,warehouseSnapshot} from '../operations-r10.js';
@@ -90,4 +92,10 @@ r.post('/r103/credit',admin,write(z.object({...base,docId:id,lineN:z.number().in
 r.get('/r104/locations',r8Send(async req=>({warehouses:[{id:'main',name:'Principal'},...(await rows(db,q('SELECT id,name FROM biz_warehouses WHERE company_id=? ORDER BY name,id',req.user.cid)))]})));
 r.post('/r104/warehouse-sale',admin,write(schemas.document.extend({kind:z.literal('sale'),warehouseId:id}),(tx,u,b)=>warehouseSale(tx,u,b,r9Date())));
 r.get('/r104/inventory',r9Read(z.object({from:date,to:date,query:z.string().max(150).default(''),state:z.enum(['all','low','zero','idle']).default('all'),page}).refine(b=>b.from<=b.to&&Number(b.to.slice(0,4))-Number(b.from.slice(0,4))<=4),(cid,b)=>inventoryInsight(db,cid,b)));
+// R10.5: explicit, already-executed refund recording and read-only corporate reporting.
+r.post('/r105/credit',admin,write(z.object({...base,docId:id,lineN:z.number().int().min(1).max(100),qty:z.number().int().min(1).max(1e6),reason:str(200),expectedRefund:money,refundReference:z.string().trim().max(200)}),(tx,u,b)=>creditNote(tx,u,{...b,refundMode:true},r9Date())));
+const r105Filter=z.object({from:date,to:date,group:z.enum(['customer','product','service']),query:z.string().max(150).default(''),format:z.enum(['json','xlsx','pdf']).default('json')}).refine(b=>b.from<=b.to&&Number(b.to.slice(0,4))-Number(b.from.slice(0,4))<=4);
+r.get('/r105/profit',async(req,res)=>{res.set('Cache-Control','no-store');const v=r105Filter.safeParse(req.query);if(!v.success)return res.status(400).json({error:'Periodo o filtros inválidos.'});try{const d=await profitability(db,req.user.cid,v.data);if(v.data.format==='json')return res.json(d);const format=v.data.format,buffer=await financeWorker('corporate-'+format,d);res.set('Content-Disposition',`attachment; filename="SISFIA-rentabilidad-${v.data.to}.${format}"`);res.type(format==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return res.send(buffer);}catch(e){return res.status(e.status||500).json({error:e.status?e.message:'No se pudo generar el informe.'});}});
+r.get('/r105/health',admin,r8Send(req=>businessHealth(db,req.user.cid)));
+
 export default r;

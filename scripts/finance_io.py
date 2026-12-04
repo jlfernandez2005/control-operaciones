@@ -158,6 +158,7 @@ def pdf(p):
 if __name__=='__main__':
     try:
         mode=sys.argv[1];p=json.load(sys.stdin)
+        from corporate_export import corporate_xlsx,corporate_pdf
         from budget_export import budget_xlsx,budget_pdf
         from reference_export import reference_pdf,reference_xlsx
         from flow_export import flow_pdf,flow_xlsx
@@ -168,6 +169,6 @@ if __name__=='__main__':
         from sallenet_enterprise import debt_preview
         from intelligence_export import xlsx as intelligence_xlsx,pdf as intelligence_pdf
         from treasury_export import treasury_pdf,treasury_xlsx
-        {'intelligence-xlsx':intelligence_xlsx,'intelligence-pdf':intelligence_pdf,'daily-pdf':daily_pdf,'daily-xlsx':daily_xlsx,'mfa-qr':mfa_qr,'erp-pdf':erp_pdf,'erp-xlsx':erp_xlsx,'treasury-preview':treasury_preview,'sallenet-debt':debt_preview,'treasury-pdf':treasury_pdf,'treasury-xlsx':treasury_xlsx,'flow-pdf':flow_pdf,'flow-xlsx':flow_xlsx,'preview':preview,'xlsx':xlsx,'pdf':pdf,'budget-xlsx':budget_xlsx,'budget-pdf':budget_pdf,'reference-pdf':reference_pdf,'reference-xlsx':reference_xlsx}[mode](p)
+        {'corporate-xlsx':corporate_xlsx,'corporate-pdf':corporate_pdf,'intelligence-xlsx':intelligence_xlsx,'intelligence-pdf':intelligence_pdf,'daily-pdf':daily_pdf,'daily-xlsx':daily_xlsx,'mfa-qr':mfa_qr,'erp-pdf':erp_pdf,'erp-xlsx':erp_xlsx,'treasury-preview':treasury_preview,'sallenet-debt':debt_preview,'treasury-pdf':treasury_pdf,'treasury-xlsx':treasury_xlsx,'flow-pdf':flow_pdf,'flow-xlsx':flow_xlsx,'preview':preview,'xlsx':xlsx,'pdf':pdf,'budget-xlsx':budget_xlsx,'budget-pdf':budget_pdf,'reference-pdf':reference_pdf,'reference-xlsx':reference_xlsx}[mode](p)
     except (ValueError,KeyError) as e: print(str(e),file=sys.stderr);sys.exit(2)
     except Exception as e: print('No se pudo leer o generar el documento ('+type(e).__name__+'). Verifica el formato y sus límites.',file=sys.stderr);sys.exit(2)
