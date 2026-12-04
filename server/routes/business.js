@@ -1,4 +1,5 @@
 import express from 'express';
+import {warehouseSale,inventoryInsight} from '../operations-r104.js';
 import {creditDetail,creditNote} from '../operations-r103.js';
 import {cancelDocument,activities,addActivity,recentDocuments,createWarehouse,transferStock,warehouseSnapshot} from '../operations-r10.js';
 import {searchERP,cockpit,ledger} from '../intelligence-r9.js';
@@ -85,4 +86,8 @@ r.post('/r10/transfers',admin,write(z.object({...base,itemId:id,sourceId:r10Loca
 
 r.get('/r103/credit/:id',r8Send(req=>creditDetail(db,req.user.cid,r8Parse(id,req.params.id))));
 r.post('/r103/credit',admin,write(z.object({...base,docId:id,lineN:z.number().int().min(1).max(100),qty:z.number().int().min(1).max(1e6),reason:str(200)}),(tx,u,b)=>creditNote(tx,u,b,r9Date())));
+// R10.4: existing authentication and treasury gate, admin-only secondary sale.
+r.get('/r104/locations',r8Send(async req=>({warehouses:[{id:'main',name:'Principal'},...(await rows(db,q('SELECT id,name FROM biz_warehouses WHERE company_id=? ORDER BY name,id',req.user.cid)))]})));
+r.post('/r104/warehouse-sale',admin,write(schemas.document.extend({kind:z.literal('sale'),warehouseId:id}),(tx,u,b)=>warehouseSale(tx,u,b,r9Date())));
+r.get('/r104/inventory',r9Read(z.object({from:date,to:date,query:z.string().max(150).default(''),state:z.enum(['all','low','zero','idle']).default('all'),page}).refine(b=>b.from<=b.to&&Number(b.to.slice(0,4))-Number(b.from.slice(0,4))<=4),(cid,b)=>inventoryInsight(db,cid,b)));
 export default r;
