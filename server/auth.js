@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { db } from './db.js';
 import {digest} from './security-core.js';
 import {sessionTimeValid,mfaSessionValid} from './security-r107.js';
+import {authContext} from './quality-r109.js';
 
 const secret = process.env.JWT_SECRET;
 if (!secret || secret.length < 32) throw new Error('JWT_SECRET debe tener al menos 32 caracteres.');
@@ -25,18 +26,20 @@ export async function authRequired(req,res,next) {
   let token;
   try { token = jwt.verify(req.cookies.token,secret,{algorithms:['HS256'],issuer:'control-ops',audience:'control-ops'}); } catch { return deny('Inicia sesión nuevamente'); }
   try {
-    const u = (await db.execute({sql:'SELECT * FROM users WHERE id=? AND company_id=? AND active=1',args:[token.uid,token.cid]})).rows[0];
-    if (!u || token.v !== stamp(u)) return deny('Sesión inválida');
     if(typeof token.sid!=='string'||!/^[a-f0-9]{64}$/.test(token.sid))return deny('Inicia sesión nuevamente');
-    const sh=digest(token.sid),now=Date.now();const session=(await db.execute({sql:'SELECT * FROM auth_sessions WHERE sid_hash=? AND company_id=? AND user_id=?',args:[sh,u.company_id,u.id]})).rows[0];
+    const sh=digest(token.sid),now=Date.now();
+    const context=await authContext(db,token.uid,token.cid,sh);
+    const u=context?.user;
+    if (!u || token.v !== stamp(u)) return deny('Sesión inválida');
+    const session=context.session;
     if(!sessionTimeValid(session,Date.now()))return deny('Sesión vencida. Inicia sesión nuevamente');
-    const mfa=(await db.execute({sql:'SELECT enabled FROM auth_mfa WHERE company_id=? AND user_id=?',args:[u.company_id,u.id]})).rows[0];
+    const mfa=context.mfa;
     if(!mfaSessionValid(mfa,session))return deny('Inicia sesión con tu segundo factor');
     let seen=Number(session.seen);
     if(now-seen>60_000){await db.execute({sql:'UPDATE auth_sessions SET seen=MAX(seen,?) WHERE sid_hash=? AND company_id=? AND user_id=?',args:[now,sh,u.company_id,u.id]});seen=now;}
     res.set('X-SISFIA-Session-Remaining',String(Math.max(0,Math.min(seen+30*60_000,Number(session.expires),Number(token.exp)*1000)-Date.now())));
     req.user={uid:u.id,cid:u.company_id,role:u.role,mustChange:!!u.must_change,sidHash:sh,mfa:!!session.mfa,payrollUntil:Number(session.payroll_until)};
-    const policy=(await db.execute({sql:'SELECT require_mfa FROM erp_policy WHERE company_id=?',args:[u.company_id]})).rows[0];
+    const policy=context.policy;
     if(policy?.require_mfa&&!session.mfa&&!['/api/auth','/api/security'].includes(req.baseUrl))return res.status(403).json({error:'Configura el segundo factor en Seguridad.',enrollRequired:true});
     if (u.must_change && !(req.baseUrl==='/api/auth' && ['/me','/change-password','/logout'].includes(req.path))) return res.status(403).json({error:'Debes cambiar tu contraseña primero'});
     next();
