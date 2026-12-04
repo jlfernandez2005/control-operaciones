@@ -6,7 +6,7 @@ let active=false,ending=false,deadline=0,timer=null,epoch=0;
 const doc=global.document;
 function marker(){try{const value=global.sessionStorage.getItem(key);if(reasons.includes(value))return value;}catch{}const q=new URL(global.location.href).searchParams.get('session');return reasons.includes(q)?q:null;}
 function clearMarker(){try{global.sessionStorage.removeItem(key);}catch{}const url=new URL(global.location.href);if(url.searchParams.has('session')){url.searchParams.delete('session');global.history.replaceState(null,'',url.pathname+url.search+url.hash);}}
-function lock(){if(ending)return false;ending=true;active=false;epoch++;global.clearTimeout(timer);doc.documentElement.classList.add('sisfia-session-ending');for(const d of doc.querySelectorAll('dialog[open]')){try{d.close();}catch{}}return true;}
+function lock(){if(ending)return false;ending=true;active=false;epoch++;global.EnterpriseUI?.clear();global.BusinessUI?.clear();global.clearTimeout(timer);doc.documentElement.classList.add('sisfia-session-ending');for(const d of doc.querySelectorAll('dialog[open]')){try{d.close();}catch{}}return true;}
 function redirect(reason){try{global.sessionStorage.setItem(key,reason);}catch{}global.location.replace('/?session='+encodeURIComponent(reason));}
 function expire(){if(lock())redirect('expired');}
 function check(){if(active&&!ending&&deadline&&Date.now()>=deadline)expire();}

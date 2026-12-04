@@ -1,0 +1,85 @@
+/* SISFIA ERP 6 — navigation and branding, scoped to existing UI. */
+#app-view .layout{width:100%;max-width:1800px;grid-template-columns:248px minmax(0,1fr);gap:18px;padding:14px 18px;align-items:start}
+#app-view .layout.nav-collapsed{grid-template-columns:58px minmax(0,1fr)}
+#app-view .layout #nav.sisfia-nav{padding:10px 8px;background:#112b47;border:0;border-radius:10px;box-shadow:none;gap:0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#65829d transparent;max-height:calc(100dvh - var(--nav-top,88px) - 12px);position:sticky;top:var(--nav-top,88px)}
+#nav.sisfia-nav .nav-scroll{flex:0 0 auto;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:1px;padding:0}
+#nav.sisfia-nav .nav-intro{margin:0 3px 8px;padding:4px 4px 10px;gap:9px;border-bottom:1px solid #ffffff20}
+#nav.sisfia-nav .nav-emblem{width:31px;height:31px;background:#fff;border:0;border-radius:6px;overflow:hidden}
+#nav.sisfia-nav .nav-emblem img{display:block;width:100%;height:100%;object-fit:contain;padding:2px}
+#nav.sisfia-nav .nav-intro strong{font-size:13px;font-weight:700;letter-spacing:.02em}
+#nav.sisfia-nav .nav-intro small{font-size:10px;letter-spacing:.04em;color:#b5c9dc;margin-top:3px}
+#nav.sisfia-nav .nav-tools{margin:0 2px 8px;gap:5px;align-items:center}
+#nav.sisfia-nav #nav-search{height:36px;padding:6px 9px;border-radius:6px;font-size:13px;background:#ffffff0c;border:1px solid #ffffff28}
+#app-view #nav.sisfia-nav #nav-collapse{height:36px;width:34px;border-radius:6px;font-size:22px;background:#ffffff0c}
+#nav.sisfia-nav .nav-group[data-group]{border:0;margin:0;padding:0;background:none;box-shadow:none;border-radius:0}
+#app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav button[data-t],#app-view #nav.sisfia-nav .nav-shortcut{font-size:13px;min-height:35px;padding:7px 8px;border-radius:5px;gap:8px;line-height:1.25;font-weight:500;border:0;color:#e7eff7;box-shadow:none}
+#app-view #nav.sisfia-nav .nav-toggle{font-weight:650}
+#app-view #nav.sisfia-nav .nav-toggle[aria-expanded=true]{background:#ffffff0b;color:white}
+#nav.sisfia-nav .nav-children{border-left:1px solid #ffffff20;margin:1px 0 3px 15px;padding:0 0 0 5px;gap:0}
+#app-view #nav.sisfia-nav .nav-children button[data-t],#app-view #nav.sisfia-nav .nav-children .nav-shortcut{min-height:32px;padding:6px 7px;font-size:12.5px}
+#app-view #nav.sisfia-nav button[aria-selected=true]{background:#235371;color:white;box-shadow:inset 3px 0 #32c3c9;font-weight:650}
+#app-view #nav.sisfia-nav button:not([aria-selected=true]):hover{background:#ffffff13;color:white}
+#nav.sisfia-nav .nav-icon{color:#abc7dc}
+#nav.sisfia-nav .nav-system{margin:8px 0 2px;padding:7px 0 3px;background:none;border-radius:0;border-bottom:0;display:flex;flex-direction:column;gap:0}
+#nav.sisfia-nav .nav-system .nav-heading{font-size:10px;letter-spacing:.05em;padding:4px 8px 6px}
+#app-view #nav.sisfia-nav .nav-system button{min-height:32px!important;font-size:12.5px}
+#nav.sisfia-nav .nav-footer{padding:8px 8px 2px;font-size:10px;border-top:1px solid #ffffff18;margin-top:4px}
+#app-view #nav.sisfia-nav button:focus-visible,#app-view #nav.sisfia-nav input:focus-visible{outline:2px solid #62d5dd;outline-offset:-2px}
+#app-view #nav.sisfia-nav button[hidden],#app-view #nav.sisfia-nav button.hidden,#app-view #nav.sisfia-nav .nav-filtered,#app-view #nav.sisfia-nav .nav-children[hidden]{display:none!important}
+#app-view .layout.nav-collapsed #nav.sisfia-nav{padding:8px 5px}
+#app-view .nav-collapsed #nav .nav-toggle,#app-view .nav-collapsed #nav .nav-system button{padding:7px 4px;justify-content:center}
+#app-view .nav-collapsed #nav .nav-system{margin:4px 0}
+/* Source image is cropped only to remove white margins, never stretched. */
+.sisfia-login-brand .sisfia-product-login{width:min(100%,360px);max-width:100%;height:auto;object-fit:contain;display:block;background:#fff;padding:8px;border-radius:8px;image-rendering:auto;filter:none}
+#app-view .sisfia-brand-meta{background:#fff;padding:5px 9px;border-radius:6px}
+#app-view .sisfia-brand-meta .sisfia-product-header{width:178px;max-width:100%;height:auto;object-fit:contain;display:block;image-rendering:auto;filter:none}
+#app-view .sisfia-brand-meta small{color:#526176}
+.daily-logos img[src$="sisfia-logo-hq.png"],.intel-logo img[src$="sisfia-logo-hq.png"]{object-fit:contain;height:auto;background:#fff;border-radius:4px;padding:3px}
+@media(max-width:900px){
+ #app-view .layout,#app-view .layout.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}
+ #app-view .layout #nav.sisfia-nav{position:static;max-height:none;overflow:visible;padding:8px;}
+ #nav.sisfia-nav .nav-intro{display:none}
+ #nav.sisfia-nav .nav-tools{margin:0 0 6px}
+ #app-view #nav.sisfia-nav #nav-collapse{width:auto;padding:0 11px;font-size:17px;white-space:nowrap}
+ #nav-collapse[aria-expanded=true]::after{content:' Ocultar menú';font-size:12px}
+ #nav-collapse[aria-expanded=false]::after{content:' Módulos';font-size:13px}
+ #app-view .layout.nav-collapsed #nav.sisfia-nav{padding:6px 9px;max-height:none}
+ #app-view .layout.nav-collapsed #nav .nav-tools{margin:0;justify-content:space-between}
+ #app-view .layout.nav-collapsed #nav .nav-tools::before{content:'SISFIA ERP';font-size:12px;font-weight:650;align-self:center;padding-left:4px}
+ #app-view .nav-collapsed #nav .nav-scroll,#app-view .nav-collapsed #nav .nav-system{display:none!important}
+ #app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav button[data-t],#app-view #nav.sisfia-nav .nav-shortcut{min-height:42px}
+ #app-view #nav.sisfia-nav .nav-children button[data-t],#app-view #nav.sisfia-nav .nav-children .nav-shortcut{min-height:40px}
+ #app-view #nav.sisfia-nav .nav-system button{min-height:40px!important}
+}
+@media(max-height:480px) and (min-width:901px){#app-view .layout #nav.sisfia-nav{position:static;max-height:none;overflow:visible}}
+@media(prefers-reduced-motion:reduce){#nav.sisfia-nav *,#nav.sisfia-nav *::before,#nav.sisfia-nav *::after{transition:none!important;animation:none!important}}
+
+/* SISFIA UX r2: compact workspace; keep existing navigation and permission checks. */
+#app-view header.top .top-in{padding:6px 18px;min-height:60px;gap:10px}
+#app-view .sisfia-brand-meta{padding:3px 8px;border-radius:5px}
+#app-view .sisfia-brand-meta .sisfia-product-header{width:132px;height:auto;max-height:45px;object-fit:contain}
+#app-view .sisfia-brand-meta small{margin-top:2px;font-size:11px;line-height:1.2}
+#app-view .layout{padding-top:9px;gap:14px}
+#app-view #nav.sisfia-nav{scroll-padding-top:45px}
+#app-view #nav.sisfia-nav .nav-tools{position:sticky;top:0;z-index:3;background:#112b47;padding:4px 0 7px;margin:0 2px 4px}
+#app-view #nav.sisfia-nav .nav-intro{padding:2px 4px 6px;margin-bottom:3px}
+#app-view #nav.sisfia-nav .nav-toggle{min-height:32px;padding:6px 8px}
+#app-view #nav.sisfia-nav .nav-children button[data-t],#app-view #nav.sisfia-nav .nav-children .nav-shortcut{min-height:30px;padding:5px 7px}
+#app-view #nav.sisfia-nav .nav-system{margin-top:4px;padding-top:5px}
+#app-view #nav.sisfia-nav .nav-system button{min-height:30px!important}
+#t-business .biz-hero,#t-enterprise .ent-hero{padding:16px 20px;border-radius:10px;gap:12px}
+#t-business .biz-hero h1,#t-enterprise .ent-hero h1{font-size:clamp(21px,2.1vw,27px);margin:3px 0 4px;line-height:1.2}
+#t-business .biz-hero small,#t-enterprise .ent-eyebrow{font-size:10px;letter-spacing:.08em}
+#t-business .biz-hero p,#t-enterprise .ent-hero p{font-size:13px}
+#t-business .biz-tabs{margin:10px 0;gap:5px}
+#t-business .biz-tabs button{padding:8px 11px;font-size:13px}
+#t-business #biz-msg:empty,#t-enterprise #ent-message:empty{display:none}
+#t-business #biz-msg:not(:empty),#t-enterprise #ent-message:not(:empty){margin:8px 0;min-height:0}
+#t-business .biz-notice{padding:7px 10px;margin-bottom:9px;font-size:12px}
+#t-business .biz-card,#t-enterprise .ent-card{padding:13px;border-radius:9px}
+#t-business .biz-grid,#t-enterprise .ent-grid{gap:9px;margin:9px 0}
+#t-business .biz-kpi,#t-enterprise .ent-kpi{padding:11px;background:var(--card);border-radius:8px}
+#t-business .biz-kpi strong,#t-enterprise .ent-kpi strong{font-size:clamp(19px,1.8vw,24px);margin-top:4px}
+.sisfia-login-brand .sisfia-product-login{width:min(100%,300px)}
+@media(min-width:901px){#app-view .sisfia-brand-meta{display:flex;align-items:center;gap:12px}#app-view .sisfia-brand-meta small{margin:0;max-width:300px}#app-view .layout #nav.sisfia-nav{top:var(--nav-top,80px);max-height:calc(100dvh - var(--nav-top,80px) - 8px)}}
+@media(max-width:900px){#app-view #nav.sisfia-nav .nav-tools{position:static}#app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav .nav-children button[data-t],#app-view #nav.sisfia-nav .nav-children .nav-shortcut{min-height:40px}#app-view #nav.sisfia-nav .nav-system button{min-height:40px!important}#app-view header.top .top-in{padding:6px 10px}#t-business .biz-hero,#t-enterprise .ent-hero{padding:13px}}

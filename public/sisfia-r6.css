@@ -1,0 +1,100 @@
+/* R6 Studio — design system, retains application state and semantic controls. */
+:root{--r6-blue:#1266a2;--r6-teal:#007f84;--r6-ink:#102d46;--r6-round:12px;--r6-shadow:0 2px 7px #19374c0a}
+#app-view{--r4-sidebar:248px;--r6-nav:#0b223a;--r6-nav-line:#ffffff1a}
+#app-view:has(.layout.nav-collapsed){--r4-sidebar:62px}
+#app-view header.top{box-shadow:none;border-bottom:1px solid var(--bd)}
+#app-view header.top .top-in{max-width:none;min-height:60px;padding:8px 24px;gap:12px}
+#app-view .sisfia-brand-meta #company-name{font-size:15px;font-weight:700;letter-spacing:-.015em}
+#app-view .userbox .icon-btn{border-radius:7px;min-height:34px;font-size:12px;padding:6px 10px}
+#app-view .userbox .avatar{background:#146f99}
+#app-view .layout,#app-view .layout.nav-collapsed{padding:20px 24px}
+#app-view .layout #nav.sisfia-nav{background:var(--r6-nav);color:#e7f1f8;padding:17px 12px 9px;box-shadow:none;border-right:1px solid #294057}
+#app-view #nav.sisfia-nav .nav-intro{padding:0 4px 14px;margin:0 0 12px;gap:8px;border-bottom:1px solid var(--r6-nav-line)}
+#app-view #nav.sisfia-nav .r5-brand-full{width:100%;height:auto;max-width:188px;max-height:66px;background:#fff;padding:6px 10px;border-radius:6px}
+#app-view #nav.sisfia-nav .r5-brand-caption{font-size:10px;color:#b7cddd;letter-spacing:.045em}
+#app-view #nav.sisfia-nav .nav-tools{margin:0 0 12px;gap:5px}
+#app-view #nav.sisfia-nav #nav-search{height:36px;background:#ffffff0a;border:1px solid #ffffff28;border-radius:6px;font-size:12px;padding:7px 9px}
+#app-view #nav.sisfia-nav #nav-collapse{border-radius:6px;background:#ffffff0a;border-color:#ffffff28}
+#app-view #nav.sisfia-nav .nav-scroll{padding:0 3px 0 0;scrollbar-color:#45647e transparent}
+#app-view #nav.sisfia-nav .r5-nav-direct{border:0;margin:0 0 12px;padding:0}
+#app-view #nav.sisfia-nav .r5-nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app-view #nav.sisfia-nav .r5-nav-grid button{min-height:48px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#17344d;border:1px solid #294861;color:#edf8ff;border-radius:7px;font-weight:600;font-size:11px}
+#app-view #nav.sisfia-nav .r5-nav-grid button:hover,#app-view #nav.sisfia-nav .r5-nav-grid button[aria-current=page]{background:#126e94;border-color:#51c6cf}
+.r6-icon{width:17px;height:17px;flex:none;vertical-align:middle;color:inherit}
+#app-view #nav.sisfia-nav .r5-nav-grid button .r6-icon{color:#8cdae0;width:18px;height:18px}
+#app-view #nav.sisfia-nav .r5-nav-caption,#app-view #nav.sisfia-nav .nav-heading{font-size:10px;letter-spacing:.09em;color:#a5bcd0;padding:9px 5px 6px;font-weight:650}
+#app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav button[data-t],#app-view #nav.sisfia-nav .nav-shortcut{border-radius:5px;min-height:32px;padding:6px 7px;font-size:12.5px;font-weight:550;border:1px solid transparent;gap:9px}
+#app-view #nav.sisfia-nav .nav-toggle[aria-expanded=true]{background:#ffffff08;color:#fff}
+#app-view #nav.sisfia-nav .nav-children{margin:2px 0 5px 11px;padding-left:8px;border-color:#ffffff24}
+#app-view #nav.sisfia-nav .nav-children button{min-height:31px;font-size:12px}
+#app-view #nav.sisfia-nav button[aria-selected=true]{background:#14698d;box-shadow:inset 3px 0 #75e1df;color:#fff;font-weight:700}
+#app-view #nav.sisfia-nav .nav-system{background:transparent;border-radius:0;margin-top:9px;padding:6px 0 0;border-top:1px solid var(--r6-nav-line)!important}
+#app-view #nav.sisfia-nav .nav-footer{font-size:10px;color:#a9c1d5;border-top:1px solid var(--r6-nav-line);padding:8px 3px 2px}
+#app-view .workspace .card{box-shadow:var(--r6-shadow);border-radius:var(--r6-round);padding:16px;border:1px solid var(--bd)}
+#app-view .workspace .card h2{font-size:15px;letter-spacing:-.015em;font-weight:700;color:var(--tx)}
+#app-view .workspace .hero,#app-view #t-business .biz-hero,#app-view #t-enterprise .ent-hero{border-radius:var(--r6-round);background:linear-gradient(110deg,#102b46,#164768);padding:17px 21px;min-height:0;box-shadow:none;position:relative;overflow:hidden}
+#app-view #t-dash .hero{background:transparent;color:var(--tx);border-radius:0;border-bottom:1px solid var(--bd);padding:0 0 15px;margin:0 0 15px;gap:12px}
+#app-view #t-dash .hero h1{color:var(--tx);font-size:clamp(23px,2.1vw,32px);letter-spacing:-.035em;margin:2px 0 5px}
+#app-view #t-dash .hero .eyebrow{color:var(--mut);font-size:10px;letter-spacing:.12em}
+#app-view #t-dash .hero p{color:var(--mut);font-size:13px}
+#app-view #t-dash .hero #today-label{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;padding:7px 12px}
+#app-view #t-dash .hero #today-label:empty{display:none!important}
+#app-view #t-dash .dash-toolbar{display:flex;align-items:flex-end;margin:0 0 15px;gap:7px}
+#app-view #t-dash .dash-toolbar .btn{font-size:12px;padding:8px 12px;min-height:36px}
+#app-view #t-dash .dash-toolbar input{min-height:36px}
+#app-view #t-dash .r4-heading{margin-bottom:10px}.r4-heading h2{font-size:18px;letter-spacing:-.025em}
+#app-view .r4-kpis{gap:10px;margin-bottom:12px}
+#app-view .r4-kpi{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:13px;box-shadow:var(--r6-shadow);position:relative;overflow:hidden}
+#app-view .r4-kpi .r6-kpi-icon{display:grid;place-items:center;width:33px;height:33px;background:color-mix(in srgb,var(--tone) 12%,var(--card));color:var(--tone);border-radius:8px;margin-bottom:9px}
+#app-view .r4-kpi .r6-kpi-icon .r6-icon{width:19px;height:19px}
+#app-view .r4-kpi>span:not(.r6-kpi-icon){font-size:12px;font-weight:600;color:var(--mut)}
+#app-view .r4-kpi strong{font-size:clamp(17px,1.6vw,25px);letter-spacing:-.035em;margin:3px 0 5px}
+#app-view .r4-kpi small{font-size:10px;line-height:1.4}
+#app-view .r4-charts{gap:12px;align-items:start}#app-view .r4-chart-card{min-height:198px}
+#app-view .r4-bars{height:148px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--bd) calc(25% - 1px),var(--bd) 25%)}
+#app-view .r4-bar i{background:#1476a5}#app-view .r4-bar+.r4-bar i{background:#8abcc9}
+#app-view .r4-exp-row{padding:8px 0}#app-view .r4-track i{background:#188a92}
+#app-view #r4-quick .r4-quick-grid{gap:7px;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+#app-view #r4-quick button{background:var(--card);border:1px solid var(--bd);border-radius:8px;min-height:65px;padding:8px 4px}
+#app-view #r4-quick button:hover{border-color:#168999;background:var(--hd)}
+#app-view #r4-quick button>span{background:#e5f1f6;color:#167195;width:29px;height:29px;border-radius:7px;margin-bottom:5px}
+#app-view .r5-alert-grid{gap:7px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#app-view .r5-alert-grid button{border-left:1px solid var(--bd);border-radius:8px;background:var(--card);padding:10px 11px}
+#app-view .r5-alert-grid button[data-alert-level=attention]{border-left:3px solid #c48731}
+#app-view .r5-alert-grid button b{font-size:22px;letter-spacing:-.02em}
+#app-view .r4-history-heading{border-top:1px solid var(--bd);padding-top:16px;margin:20px 0 10px}
+#app-view #t-business .biz-tabs{gap:5px;margin:9px 0 12px}
+#app-view #t-business .biz-tabs button{border-radius:6px;font-size:12px;padding:8px 11px}
+#app-view .workspace table th{font-size:11px;letter-spacing:.025em;text-transform:uppercase;background:var(--hd);color:var(--tx)}
+#app-view .workspace table td{font-size:12px;padding:8px 9px}
+#app-view .workspace table tbody tr:hover{background:color-mix(in srgb,var(--hd) 45%,transparent)}
+#app-view .workspace button:focus-visible,#login-view button:focus-visible{outline:2px solid #1685aa;outline-offset:2px}
+/* Editorial sign-in: white side is a full-height surface, not a floating card. */
+#login-view.login-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);gap:0;padding:0;align-items:stretch;align-content:stretch;justify-content:stretch;min-height:100vh;min-height:100dvh;background:#fff}
+#login-view.login-wrap .r6-welcome{position:relative;isolation:isolate;width:100%;max-width:none;padding:clamp(26px,5vw,82px);display:flex;flex-direction:column;justify-content:center;gap:25px;background:radial-gradient(ellipse at 90% 80%,#154b67,transparent 55%),linear-gradient(140deg,#0b2138,#102f4c);color:#e5f2fb;overflow:hidden}
+.r6-edition{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:650;color:#c7dfef;letter-spacing:.035em;flex-wrap:wrap}.r6-edition-dot{width:7px;height:7px;border-radius:100%;background:#62d6d1}.r6-edition-line{width:20px;height:1px;background:#7595ac}
+.r6-overline{font-size:10px;font-weight:700;letter-spacing:.2em;color:#7fcbd6;margin-bottom:13px}
+#login-view .r6-welcome h2{font-size:clamp(31px,4.4vw,66px);line-height:1.02;letter-spacing:-.055em;margin:0 0 15px;color:white;font-weight:750}
+#login-view .r6-welcome h2 em{font-style:normal;color:#88dbe0}
+#login-view .r6-login-copy p{color:#c2d7e6;font-size:clamp(14px,1.25vw,17px);max-width:465px;line-height:1.6;margin:0}
+.r6-diagram{position:relative;width:min(100%,520px);aspect-ratio:520/216;border:1px solid #8bb4cd2d;border-radius:12px;background:#102a4255;overflow:hidden}.r6-diagram-art{width:100%;height:100%;display:block}.r6-node{position:absolute;font-size:clamp(10px,1vw,13px);font-weight:650;color:#e0f4ff;background:#163c55;border:1px solid #578297;border-radius:5px;padding:6px 9px;transform:translate(-50%,-50%);white-space:nowrap}.r6-node-a{left:21.5%;top:26%}.r6-node-b{left:78.5%;top:26%}.r6-node-c{left:21.5%;top:74%}.r6-node-d{left:78.5%;top:74%}.r6-login-foot{display:flex;justify-content:space-between;gap:12px;color:#a9c5d9;font-size:11px;border-top:1px solid #ffffff22;padding-top:13px;max-width:520px}
+#login-view .login-card{max-width:none;width:100%;min-height:100%;border:0;border-radius:0;box-shadow:none;background:#fff;color:#153249;padding:clamp(26px,5vw,85px) clamp(25px,5vw,76px);margin:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;justify-self:stretch}
+#login-view .login-card>*{width:100%;max-width:400px;margin-left:auto;margin-right:auto}
+#login-view .sisfia-login-brand{align-items:flex-start;margin-bottom:27px;padding:0}
+#login-view .sisfia-login-brand .sisfia-product-login{max-width:215px;width:100%;height:auto;max-height:76px;object-fit:contain;object-position:left center}
+#login-view .sisfia-access-heading{margin-bottom:22px}
+#login-view .sisfia-access-heading h1{font-size:clamp(21px,2vw,28px);letter-spacing:-.035em;color:#102d46;margin:0 0 5px}
+#login-view .sisfia-access-heading p{color:#637889;font-size:13px;margin:0}
+#login-view .field{margin-bottom:14px}#login-view .field label{color:#334b5f;font-size:12px;font-weight:650;margin-bottom:6px}
+#login-view .field input{min-height:44px;border-radius:7px;background:#f6f8fb;color:#19364b;border-color:#cedae3;padding:10px 12px}
+#login-view .field input:focus{outline:2px solid #2486ab;outline-offset:1px}
+#login-view .r5-password-row input{padding-right:72px}
+#login-view .btn.block{min-height:46px;background:#126b8d;color:#fff;border-radius:7px;box-shadow:none;font-weight:700}
+#login-view .btn.block:hover{background:#0d5677}
+#login-view .link{color:#176887}
+#login-view .msg.bad{color:#a52e2e}#login-view .msg.ok{color:#196c48}
+@media(min-width:901px) and (max-height:660px){#login-view.login-wrap .r6-welcome{padding-block:24px;gap:15px}#login-view .login-card{padding-block:24px}#login-view .sisfia-login-brand{margin-bottom:15px}#login-view .field{margin-bottom:10px}.r6-diagram{max-width:380px}}
+@media(max-width:1100px){#app-view .layout,#app-view .layout.nav-collapsed{padding:14px}#app-view .r4-charts{grid-template-columns:1fr}#login-view .login-card{padding-inline:30px}}
+@media(max-width:900px){#app-view .layout,#app-view .layout.nav-collapsed{padding:12px}#app-view .layout #nav.sisfia-nav{padding:9px;border-radius:9px}#app-view .r4-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#login-view.login-wrap{grid-template-columns:1fr;background:#fff}#login-view.login-wrap .r6-welcome{display:none}#login-view .login-card{min-height:100dvh;padding:28px 24px}#app-view header.top .top-in{padding:8px 12px}}
+@media(max-width:400px){#app-view .r4-kpis{grid-template-columns:1fr}#app-view #r4-quick .r4-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#app-view #nav.sisfia-nav button[hidden],#app-view #nav.sisfia-nav .nav-filtered,#app-view .nav-collapsed #r5-nav-direct{display:none!important}

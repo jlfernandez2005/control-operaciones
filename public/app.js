@@ -74,7 +74,7 @@ function enterApp(){
   $('#company-name').textContent=state.company.name;$('#today-label').textContent=new Intl.DateTimeFormat('es-PE',{dateStyle:'long',timeZone:'America/Lima'}).format(new Date());$('#r-f').value=today();$('#ci-date').value=today();$('#m-m').value=today().slice(0,7);
   ['#op-form','#prov-form','#d-new','#c-new','#d-sunat','#m-sunat','#bud-sunat'].forEach(id=>show(id,canEdit()));show('#d-export-all',isAdmin());show('#r-archive',isAdmin());
   drawDash();drawReg();drawRes();drawPrv();drawCC();
-  FinanceUI.init({role:state.user.role,refresh,openRecord});BudgetUI.init(state.user.role,refresh);ReferenceUI.init(state.user.role,refresh);FlowUI.init(state.user.role,refresh,openRecord);TreasuryUI.init(state.user.role);PayrollUI.init();ERPUI.init(state.user.role);DailyUI.init(state.user.role,refresh,()=>state.prov);
+  FinanceUI.init({role:state.user.role,refresh,openRecord});BudgetUI.init(state.user.role,refresh);ReferenceUI.init(state.user.role,refresh);FlowUI.init(state.user.role,refresh,openRecord);TreasuryUI.init(state.user.role);PayrollUI.init();ERPUI.init(state.user.role);DailyUI.init(state.user.role,refresh,()=>state.prov);EnterpriseUI.init(state.user.role);BusinessUI.init(state.user.role);
 }
 
 document.querySelectorAll('#nav button[data-t]').forEach(b=>{
@@ -89,6 +89,8 @@ function navigate(b,shortcut=null){
     if(b.dataset.t!=='flow'&&document.querySelector('#t-flow').classList.contains('on')&&!FlowUI.canLeave())return;
     if(b.dataset.t!=='budget'&&document.querySelector('#t-budget').classList.contains('on')&&!BudgetUI.canLeave())return;
     if(b.dataset.t!=='imp'&&document.querySelector('#t-imp').classList.contains('on')){if(!FinanceUI.canLeave())return;FinanceUI.resetImport();}
+    if(b.dataset.t!=='enterprise'&&$('#t-enterprise').classList.contains('on')){if(!EnterpriseUI.canLeave())return false;EnterpriseUI.clear();}
+    if(b.dataset.t!=='business'&&$('#t-business').classList.contains('on')){if(!BusinessUI.canLeave())return false;BusinessUI.clear();}
     NavUI.select(b,shortcut,state.user?.role);
     document.querySelectorAll('#nav button[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b&&!shortcut?'true':'false'));
     document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='t-'+b.dataset.t));
@@ -103,6 +105,8 @@ function navigate(b,shortcut=null){
     if(b.dataset.t==='flow')FlowUI.open();
     if(b.dataset.t==='treasury')TreasuryUI.open();
     if(b.dataset.t==='erp')ERPUI.open();
+    if(b.dataset.t==='enterprise')EnterpriseUI.open();
+    if(b.dataset.t==='business')BusinessUI.open();
     if(b.dataset.t==='daily')DailyUI.open(shortcut?.dataset.view||'all');
     if(b.dataset.t!=='daily')DailyUI.clearPreview();
     if(b.dataset.t!=='erp')ERPUI.clear();
@@ -308,7 +312,7 @@ $('#a-export')?.addEventListener('click',()=>window.open('/api/audit/export.csv'
 $('#a-prev')?.addEventListener('click',()=>{aOffset=Math.max(0,aOffset-aLimit);loadAudit(false)});
 $('#a-next')?.addEventListener('click',()=>{aOffset+=aLimit;loadAudit(false)});
 
-$('#btn-logout').onclick=run(async()=>{if(!confirm('¿Cerrar sesión? Se descartarán los cambios no guardados.'))return;await SessionUI.logout()});
+$('#btn-logout').onclick=run(async()=>{if(!confirm('¿Cerrar sesión? Se descartarán los cambios no guardados.'))return;EnterpriseUI.clear();BusinessUI.clear();await SessionUI.logout()});
 $('#btn-password').onclick=()=>show('#password-form',true);$('#pw-cancel').onclick=()=>{ $('#password-form').reset();show('#password-form',false);};$('#password-form').onsubmit=run(async e=>{e.preventDefault();await api('/auth/change-password',{method:'POST',body:{currentPassword:$('#pw-current').value,newPassword:$('#pw-new').value}});e.target.reset();show('#password-form',false);toast('Contraseña actualizada');});
 $('#btn-theme').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch{}};
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-theme',th);}catch{}

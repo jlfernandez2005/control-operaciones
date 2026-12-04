@@ -1,6 +1,6 @@
 {
   "name": "sisfia",
-  "version": "5.3.0",
+  "version": "6.2.0-pilot.1",
   "description": "SISFIA · Sistema Financiero Administrativo",
   "type": "module",
   "main": "server/index.js",
@@ -29,7 +29,11 @@
     "test:erp": "node --test tests/erp.test.cjs",
     "test:daily": "node --test tests/daily.test.cjs && python3 tests/daily_documents_test.py",
     "test:validation": "node --test tests/request-shape.test.cjs tests/zod-compat.test.cjs",
-    "test:intelligence": "node --test tests/intelligence.test.cjs && node scripts/run-bank-tests.cjs"
+    "test:intelligence": "node --test tests/intelligence.test.cjs && node scripts/run-bank-tests.cjs",
+    "test:business": "node --experimental-sqlite --test tests/business-core.test.mjs",
+    "test:r8": "node --experimental-sqlite --test tests/operations-r8.test.mjs",
+    "test:r9": "node --experimental-sqlite --test tests/intelligence-r9.test.mjs",
+    "test:r10": "node --experimental-sqlite --test tests/operations-r10.test.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

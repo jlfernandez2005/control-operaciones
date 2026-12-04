@@ -16,6 +16,8 @@ export async function initSchema(){
   for(const stmt of schemaStatements(sql,{remote:!!process.env.TURSO_DATABASE_URL})) {
     await db.execute(stmt);
   }
+  for(const stmt of schemaStatements(fs.readFileSync(new URL('./enterprise-schema.sql',import.meta.url),'utf8'),{remote:!!process.env.TURSO_DATABASE_URL})) await db.execute(stmt);
+  for(const stmt of schemaStatements(fs.readFileSync(new URL('./business-schema.sql',import.meta.url),'utf8'),{remote:!!process.env.TURSO_DATABASE_URL})) await db.execute(stmt);
   const cols=(await db.execute('PRAGMA table_info(ops)')).rows;
   if(!cols.some(c=>c.name==='deleted_at')) await db.execute('ALTER TABLE ops ADD COLUMN deleted_at TEXT');
   // Additive, idempotent migrations: preserve all previous rows and login credentials.

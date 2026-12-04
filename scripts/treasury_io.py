@@ -98,8 +98,12 @@ def summary_parse(text):
 def parse(path):
     text=subprocess.run(['pdftotext','-layout',str(path),'-'],capture_output=True,check=True,timeout=30).stdout.decode('utf-8','replace')
     if len(text)>4_000_000:raise ValueError('Texto demasiado extenso.')
-    if 'PENSIONES PAGADAS' in text:return sallenet_parse(path,text)
-    if 'RESUMEN DE INGRESOS POR CONCEPTO' in text:return summary_parse(text)
+    if 'PENSIONES PAGADAS' in text:
+        from sallenet_enterprise import collection_parse
+        return collection_parse(path,text)
+    if 'RESUMEN DE INGRESOS POR CONCEPTO' in text:
+        from sallenet_enterprise import summary_parse as enterprise_summary_parse
+        return enterprise_summary_parse(text)
     if 'ESTADO DE CUENTA CORRIENTE PJ' in text:return bank_parse(text,'interbank')
     if 'CUENTA CORRIENTE M.N. SOLES' in text:return bank_parse(text,'scotiabank')
     raise ValueError('Formato no reconocido. Se admiten estados Interbank, Scotiabank y reportes Sallenet con texto.')

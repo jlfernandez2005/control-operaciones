@@ -1,0 +1,48 @@
+/* SISFIA R4 — layout de pantalla completa. El CSS no reemplaza los controles de navegación. */
+#app-view{--r4-sidebar:260px;--r4-navy:#082744;--r4-accent:#31c6d7}
+#app-view:has(.layout.nav-collapsed){--r4-sidebar:64px}
+@media(min-width:901px){
+ #app-view header.top{margin-left:var(--r4-sidebar);top:0;z-index:20}
+ #app-view header.top .top-in{padding:8px 18px;min-height:62px;gap:10px}
+ #app-view .layout,#app-view .layout.nav-collapsed{width:auto;max-width:none;margin:0 0 0 var(--r4-sidebar);padding:14px 16px;grid-template-columns:minmax(0,1fr);gap:0;min-height:calc(100dvh - 62px)}
+ #app-view .layout #nav.sisfia-nav{position:fixed;inset:0 auto 0 0;z-index:21;width:var(--r4-sidebar);height:100vh;height:100dvh;max-height:none;min-height:0;margin:0;padding:13px 10px 9px;border:0;border-radius:0;box-shadow:2px 0 12px #081c3420;background:linear-gradient(165deg,#0b3055,#08233e 75%);overflow:hidden;display:flex;flex-direction:column;gap:0}
+ #app-view #nav.sisfia-nav .nav-intro{flex:none;padding:6px 4px 12px;margin:0 0 8px;gap:10px}
+ #app-view #nav.sisfia-nav .nav-emblem{width:38px;height:38px}
+ #app-view #nav.sisfia-nav .nav-intro strong{font-size:17px;letter-spacing:.02em}
+ #app-view #nav.sisfia-nav .nav-intro small{font-size:10px;line-height:1.4}
+ #app-view #nav.sisfia-nav .nav-tools{position:static;flex:none;margin:0 0 9px;background:none;padding:0}
+ #app-view #nav.sisfia-nav .nav-scroll{display:flex;flex-direction:column;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding:0 3px 0 0;scrollbar-width:thin;scrollbar-color:#6d91b1 transparent;overscroll-behavior:contain}
+ #app-view #nav.sisfia-nav .nav-system{flex:none;margin:8px 0 0;padding:7px 0 0;background:none;display:flex;flex-direction:column}
+ #app-view #nav.sisfia-nav .nav-footer{flex:none;margin:5px 0 0;padding:8px 5px 2px}
+ #app-view .layout.nav-collapsed #nav.sisfia-nav{padding:10px 6px}
+ #app-view .nav-collapsed #nav .nav-intro,#app-view .nav-collapsed #nav .nav-footer{display:none!important}
+ #app-view .nav-collapsed #nav .nav-tools{justify-content:center}
+}
+/* In short desktop windows let the entire sidebar scroll instead of hiding controls. */
+@media(min-width:901px) and (max-height:530px){#app-view .layout #nav.sisfia-nav{overflow-y:auto}#app-view #nav.sisfia-nav .nav-scroll{flex:none;overflow:visible}#app-view #nav.sisfia-nav .nav-tools{position:sticky;top:0;z-index:2;background:#0b3055;padding-bottom:5px}}
+#app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav button[data-t],#app-view #nav.sisfia-nav .nav-shortcut{border-radius:6px;min-height:34px;font-size:13px;padding:7px 8px}
+#app-view #nav.sisfia-nav .nav-children button[data-t],#app-view #nav.sisfia-nav .nav-children .nav-shortcut{min-height:30px;padding:5px 7px;font-size:12px}
+#app-view #nav.sisfia-nav button[aria-selected=true]{background:linear-gradient(90deg,#0867b3,#117bb1);box-shadow:inset 3px 0 #5ce2e8;color:#fff}
+#app-view #nav.sisfia-nav .nav-icon{color:#c0d9ea}
+#app-view #nav.sisfia-nav .nav-toggle[aria-expanded=true]{background:#ffffff0d}
+#app-view #nav.sisfia-nav .nav-toggle:focus-visible,#app-view #nav.sisfia-nav button:focus-visible{outline:2px solid #8bedf3;outline-offset:-2px}
+#app-view #nav.sisfia-nav button[hidden],#app-view #nav.sisfia-nav .nav-filtered{display:none!important}
+#app-view .sisfia-brand-meta .sisfia-product-header{max-height:42px;width:140px;object-fit:contain}
+#app-view #t-dash .hero{background:linear-gradient(110deg,#092b50,#10639a);border-radius:11px;padding:16px 20px;min-height:0;color:#fff;margin:0 0 12px;gap:12px}
+#app-view #t-dash .hero h1{color:#fff;font-size:clamp(23px,2.2vw,32px);line-height:1.15;margin:3px 0 5px}
+#app-view #t-dash .hero .eyebrow,#app-view #t-dash .hero p{color:#d6e9f9;margin:0}
+#app-view #t-dash .hero .period{color:#fff}
+#app-view #t-dash .dash-toolbar{margin-bottom:12px}
+#app-view #t-dash .dash-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px}
+#app-view #t-dash .dash-kpis>div{padding:10px;border-radius:9px}
+#app-view #t-dash .dash-grid{gap:10px}
+#app-view #t-dash .dash-grid .card{min-width:0}
+#r4-executive[hidden],#r4-quick[hidden],#r4-charts[hidden],#r4-quick button[hidden]{display:none!important}
+#r4-executive{margin:0 0 12px} .r4-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}.r4-heading h2,.r4-history-heading h2{font-size:17px;margin:2px 0;color:var(--tx)}.r4-heading p,.r4-history-heading p{margin:2px 0;font-size:12px}.r4-eyebrow{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--mut)}#r4-status{margin:4px 0;font-size:12px}#r4-status:empty{display:none}
+.r4-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:10px}.r4-kpi{--tone:#1774a6;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--tone);border-radius:9px;padding:11px;min-width:0}.r4-kpi:nth-child(1){--tone:#25815b}.r4-kpi:nth-child(2){--tone:#c15b58}.r4-kpi:nth-child(4){--tone:#c28b3e}.r4-kpi:nth-child(5){--tone:#8268bd}.r4-kpi span,.r4-kpi small{display:block;color:var(--mut);font-size:11px}.r4-kpi strong{display:block;color:var(--tx);font-size:clamp(17px,1.55vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:3px 0}
+.r4-charts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}.r4-chart-card{min-width:0}.r4-chart-card summary{cursor:pointer;font-size:12px;color:var(--pri);margin-top:8px}.r4-legend{display:flex;gap:14px;font-size:11px;color:var(--mut)}.r4-legend span{display:flex;align-items:center;gap:5px}.r4-legend i{width:8px;height:8px;background:#167ac0;border-radius:2px}.r4-legend span+span i{background:#78bddf}.r4-plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:10px 0 0}.r4-month{text-align:center;min-width:0}.r4-bars{height:116px;position:relative;display:flex;gap:3px;justify-content:center;background:linear-gradient(to bottom,transparent 49.5%,var(--bd) 49.5%,var(--bd) 50.5%,transparent 50.5%)}.r4-bar{width:42%;position:relative}.r4-bar i{position:absolute;left:0;right:0;border-radius:3px 3px 0 0;background:#167ac0}.r4-bar+ .r4-bar i{background:#78bddf}.r4-month small{font-size:10px;color:var(--mut)}.r4-exp-row{padding:6px 0;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;font-size:12px}.r4-exp-row b{font-variant-numeric:tabular-nums;font-size:12px}.r4-exp-row .r4-track{grid-column:1/-1;height:5px;border-radius:4px;background:var(--bg);overflow:hidden}.r4-track i{height:100%;display:block;background:#237fa8}.r4-note{font-size:11px;color:var(--mut);margin:4px 0 10px}
+.r4-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}.r4-quick-grid button{border:1px solid var(--bd);color:var(--tx);background:var(--bg);border-radius:8px;padding:9px 5px;font-weight:600;font-size:12px;cursor:pointer;text-align:center;min-height:60px}.r4-quick-grid button:hover{border-color:#2b82b8;background:var(--hd)}.r4-quick-grid button span{display:grid;place-items:center;width:29px;height:29px;margin:0 auto 5px;background:#dceef9;color:#135482;border-radius:7px;font-size:11px}.r4-history-heading{margin:14px 0 9px}
+#login-view .ux-welcome footer{color:#bed8e9}#login-view .sisfia-product-login{image-rendering:auto}
+@media(max-width:1250px){.r4-kpis{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.r4-charts{grid-template-columns:1fr}}
+@media(max-width:900px){#app-view .layout #nav.sisfia-nav{border-radius:8px}#app-view #nav.sisfia-nav .nav-toggle,#app-view #nav.sisfia-nav button[data-t],#app-view #nav.sisfia-nav .nav-shortcut{min-height:42px}.r4-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.r4-charts{grid-template-columns:1fr}#app-view #t-dash .hero{padding:13px}.r4-bars{height:88px}}
+@media(max-width:400px){.r4-kpis{grid-template-columns:1fr}.r4-plot{gap:2px}.r4-month small{font-size:9px}}
