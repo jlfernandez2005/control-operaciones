@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {sessionTimeValid,mfaSessionValid,needsUserStepUp,validAccessChange} from '../server/security-r107.js';
+const now=1_800_000_000_000;
+const session={created:now-10_000,seen:now-1000,expires:now+10_000,mfa:1};
+test('session timestamps: valid, expiry and idle boundary',()=>{assert.equal(sessionTimeValid(session,now),true);assert.equal(sessionTimeValid({...session,expires:now},now),false);assert.equal(sessionTimeValid({...session,created:now-2_000_000,seen:now-1_800_000},now),false);});
+test('session timestamps: invalid values and future activity fail closed',()=>{for(const s of [null,{...session,created:null},{...session,seen:'invalid'},{...session,seen:now+1},{...session,created:now},{...session,expires:Infinity}])assert.equal(sessionTimeValid(s,now),false);});
+test('MFA must match current enrollment and verified session',()=>{assert.equal(mfaSessionValid({enabled:1},session),true);assert.equal(mfaSessionValid({enabled:0},session),false);assert.equal(mfaSessionValid(null,session),false);assert.equal(mfaSessionValid({enabled:1},{mfa:0}),false);assert.equal(mfaSessionValid(null,{mfa:0}),true);assert.equal(mfaSessionValid(null,{mfa:null}),false);assert.equal(mfaSessionValid({enabled:9},{mfa:0}),false);assert.equal(mfaSessionValid({enabled:1},{mfa:2}),false);});
+test('sensitive account actions require recent step-up once MFA active',()=>{assert.equal(needsUserStepUp({mfa:true,payrollUntil:now},now),true);assert.equal(needsUserStepUp({mfa:true,payrollUntil:now+1},now),false);assert.equal(needsUserStepUp({mfa:true,payrollUntil:NaN},now),true);assert.equal(needsUserStepUp({mfa:false,payrollUntil:0},now),false);});
+test('access changes reject invalid IDs and write without read',()=>{assert.equal(validAccessChange(2,{read:true,write:true}),true);assert.equal(validAccessChange(2,{read:false,write:false}),true);for(const id of [0,-1,1.5,NaN,Infinity])assert.equal(validAccessChange(id,{read:true,write:false}),false);assert.equal(validAccessChange(2,{read:false,write:true}),false);assert.equal(validAccessChange(2,{read:'true',write:false}),false);});

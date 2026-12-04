@@ -1,0 +1,19 @@
+/* R10.7: scoped policy experience; do not override permission visibility. */
+#t-erp .hero{padding:15px 20px!important;min-height:0!important;margin-bottom:10px!important}
+#t-erp .hero h1{color:#fff!important;font-size:clamp(23px,2vw,31px)!important;margin:5px 0!important}
+#t-erp .hero p,#t-erp .hero .eyebrow{color:#d4e8f3!important}
+#t-erp[data-view="policy"] #r107-erp-toolbar{display:none!important}
+#erp-security-card{border-top:3px solid #177c87;border-radius:13px;padding:18px!important}
+#erp-security-card h2{font-size:20px;margin:0 0 7px}
+#erp-security-card #erp-policy-load{min-height:36px;width:auto!important;padding:7px 14px!important}
+#r107-policy-status{margin:9px 0;color:var(--mut);font-size:13px;min-height:1.2em;overflow-wrap:anywhere}
+#erp-policy-view .r107-policy-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 16px;align-items:stretch}
+#erp-policy-view .r107-policy-option{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:13px;border:1px solid var(--bd);border-radius:10px;min-width:0;cursor:pointer;font-size:14px!important;color:inherit!important}
+#erp-policy-view .r107-policy-option input[type=checkbox]{appearance:auto!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;max-width:20px!important;margin:0!important;accent-color:#177c87;flex:none}
+#erp-policy-view .r107-policy-option span{display:grid;gap:3px;font-weight:700}
+#erp-policy-view .r107-policy-option small{font-weight:400;font-size:12px;color:var(--mut)}
+#erp-policy-view #erp-p-save{grid-column:1/-1;justify-self:start;min-height:36px;width:auto!important;padding:8px 17px!important}
+#erp-policy-view table{width:100%;font-size:13px}#erp-policy-view td,#erp-policy-view th{padding:9px!important}
+#erp-policy-view .r107-policy-option:focus-within{outline:2px solid #2185a5;outline-offset:2px}
+@media(max-width:700px){#erp-policy-view .r107-policy-controls{grid-template-columns:1fr}#erp-security-card{padding:12px!important}}
+#t-erp .hero{background:linear-gradient(120deg,#102d46,#17546b)!important}

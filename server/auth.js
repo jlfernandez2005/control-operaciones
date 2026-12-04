@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
 import { db } from './db.js';
 import {digest} from './security-core.js';
+import {sessionTimeValid,mfaSessionValid} from './security-r107.js';
 
 const secret = process.env.JWT_SECRET;
 if (!secret || secret.length < 32) throw new Error('JWT_SECRET debe tener al menos 32 caracteres.');
@@ -28,9 +29,9 @@ export async function authRequired(req,res,next) {
     if (!u || token.v !== stamp(u)) return deny('Sesión inválida');
     if(typeof token.sid!=='string'||!/^[a-f0-9]{64}$/.test(token.sid))return deny('Inicia sesión nuevamente');
     const sh=digest(token.sid),now=Date.now();const session=(await db.execute({sql:'SELECT * FROM auth_sessions WHERE sid_hash=? AND company_id=? AND user_id=?',args:[sh,u.company_id,u.id]})).rows[0];
-    if(!session||Number(session.expires)<=now||Number(session.seen)<=now-30*60_000)return deny('Sesión vencida. Inicia sesión nuevamente');
+    if(!sessionTimeValid(session,Date.now()))return deny('Sesión vencida. Inicia sesión nuevamente');
     const mfa=(await db.execute({sql:'SELECT enabled FROM auth_mfa WHERE company_id=? AND user_id=?',args:[u.company_id,u.id]})).rows[0];
-    if(mfa?.enabled&&!session.mfa)return deny('Inicia sesión con tu segundo factor');
+    if(!mfaSessionValid(mfa,session))return deny('Inicia sesión con tu segundo factor');
     let seen=Number(session.seen);
     if(now-seen>60_000){await db.execute({sql:'UPDATE auth_sessions SET seen=MAX(seen,?) WHERE sid_hash=? AND company_id=? AND user_id=?',args:[now,sh,u.company_id,u.id]});seen=now;}
     res.set('X-SISFIA-Session-Remaining',String(Math.max(0,Math.min(seen+30*60_000,Number(session.expires),Number(token.exp)*1000)-Date.now())));
